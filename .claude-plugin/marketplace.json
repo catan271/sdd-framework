@@ -1,0 +1,13 @@
+{
+  "name": "sdd-framework",
+  "description": "Spec-driven development framework for AI agents",
+  "owner": { "name": "catan271" },
+  "plugins": [
+    {
+      "name": "sdd-framework",
+      "description": "Spec-driven development for AI agents: layered docs with traceable IDs, approval gates and a checker.",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}

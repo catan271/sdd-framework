@@ -1,0 +1,10 @@
+{
+  "name": "sdd-framework",
+  "description": "Spec-driven development for AI agents: layered specs, basic design and detailed design docs with traceable IDs, approval gates and a checker.",
+  "version": "0.1.0",
+  "author": { "name": "catan271" },
+  "homepage": "https://github.com/catan271/sdd-framework",
+  "repository": "https://github.com/catan271/sdd-framework",
+  "license": "MIT",
+  "keywords": ["sdd", "spec-driven-development", "specs", "design", "traceability"]
+}

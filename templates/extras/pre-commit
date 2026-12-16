@@ -1,0 +1,7 @@
+#!/bin/sh
+# SDD docs check. Blocks the commit on errors; warnings are printed only.
+# Use as .git/hooks/pre-commit, or call `node .sdd/check.mjs check` from your hook tool (husky, lefthook, pre-commit).
+node .sdd/check.mjs check || {
+  echo "SDD check failed. Fix the errors above, or commit with --no-verify to skip." >&2
+  exit 1
+}

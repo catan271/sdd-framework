@@ -1,0 +1,20 @@
+{
+  "name": "sdd-framework",
+  "version": "0.1.0",
+  "description": "Spec-driven development for AI agents: layered specs, basic design and detailed design docs with traceable IDs, approval gates and a checker.",
+  "author": { "name": "catan271", "url": "https://github.com/catan271" },
+  "homepage": "https://github.com/catan271/sdd-framework",
+  "repository": "https://github.com/catan271/sdd-framework",
+  "license": "MIT",
+  "keywords": ["sdd", "spec-driven-development", "specs", "design", "traceability"],
+  "skills": "./skills/",
+  "hooks": "./hooks/codex-hooks.json",
+  "interface": {
+    "displayName": "SDD Framework",
+    "shortDescription": "Spec-driven development with traceable docs",
+    "developerName": "catan271",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": ["Set up SDD in this project.", "Let's spec a new feature."]
+  }
+}
