@@ -2,6 +2,21 @@
 
 Each version lists the **Migration** steps a project needs when it updates to that version. The `sdd-init` skill (update mode) follows them in order, from the project's `sddVersion` up to the new version. "None" means only the framework files are replaced (`.sdd/check.mjs` and the `AGENTS.md` block).
 
+## 0.1.1
+
+Multi-repo layout: one docs repo for a whole system, and code repos (backend, frontend, mobile) that point to it.
+
+- `docsDir` and `code.dirs` may point into sibling repos (`"../app_docs/docs"`, `"../app_be/src"`). `impact`, `trace` and `coverage` then show code from every repo.
+- **Code repo:** a repo whose `docsDir` points outside it. Its config is a copy of the docs repo's with paths relative to itself, and its `check` reports only the tags in its own folders.
+- **Path overrides:** `.sdd/config.local.json` (gitignored) can override `docsDir` and `code.dirs`, never rules. `SDD_DOCS_DIR` overrides `docsDir` (meant for CI).
+- **Worktrees:** in a git worktree, relative paths that don't exist are retried from the main checkout, and the worktree's own code is scanned in place of the main checkout's.
+- New checker warnings: `missing-code-dir` (a folder in another repo is missing), `no-own-code` (a code repo lists none of its own folders), `config-drift` (a code repo's doc types or `approvalRule` differ from the docs repo's).
+- Skills and README describe the layout: design in a session opened in the docs repo, build in sessions opened in each code repo.
+- Templates: `templates/code-repo/` for code repos; `COM-TECH-001` gets a per-environment settings table; README notes how to version docs with releases.
+- Local item IDs are zero-padded like doc IDs (`EVT-001`, `FR-002`, `SCR-001#EVT-001`), so a search for one never matches another (`EVT-1` also matched `EVT-10`). New layer docs are written with `status: review` in every layer.
+
+**Migration:** none. Single-repo projects work unchanged. Existing docs may keep unpadded item IDs (`EVT-1`); the checker matches anchors exactly, so a doc and the references to it just have to use the same form. Set `sddVersion` to `0.1.1` and replace `.sdd/check.mjs`. If the project uses git, add `.sdd/*.local.json` to `.gitignore`.
+
 ## 0.1.0
 
 First release.

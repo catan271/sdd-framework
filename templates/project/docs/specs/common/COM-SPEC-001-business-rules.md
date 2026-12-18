@@ -7,7 +7,7 @@ rev: 1
 
 # Common business rules
 
-Rules that apply to more than one feature. REQ docs list this doc under `uses` and refer to a rule as `COM-SPEC-001#BR-n`.
+Rules that apply to more than one feature. REQ docs list this doc under `uses` and refer to a rule as `COM-SPEC-001#BR-NNN`.
 
 ## Roles and permissions
 
@@ -19,4 +19,4 @@ Rules that apply to more than one feature. REQ docs list this doc under `uses` a
 
 | ID | Rule |
 |---|---|
-| BR-1 | |
+| BR-001 | |

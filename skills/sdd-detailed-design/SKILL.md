@@ -24,18 +24,21 @@ The project's `.sdd/config.json` may define other types, for example BAT for bat
    - the approved REQ and SCR docs
    - the existing detailed designs and technical common rules
    - `.sdd/rules/`
-   - **the code**: the real architecture, naming, error handling and existing tables and endpoints
+   - **the code**: the real architecture, naming, error handling and existing tables and endpoints. In a docs repo, that's the code in the sibling repos that `code.dirs` point into, read in place; each repo's `AGENTS.md` and `.sdd/rules/` tell you its conventions.
 
    Designs must fit the codebase as it is. A refactor is its own decision.
 2. **List the docs needed** for this change, new and changed, each with a one-line purpose. Reuse existing endpoints and tables where they fit.
 3. **Ask once,** with proposed answers. Cover only real technical choices the code and docs don't settle, such as paging style, soft or hard delete, sync or async.
 4. **Write the docs** from the templates. Every SCR item and event that needs data has to trace to an API, and every API field to a DB column or a computed rule.
+   - `status: review`, `rev: 1`.
    - `parents` pinned to their revs: an FE doc's parent is its SCR, an API doc's parent is the SCRs and REQs it serves.
    - `uses`: the technical common docs.
 5. **Run `node .sdd/check.mjs check`** and fix any errors. Then run `coverage` and make sure every approved SCR and REQ in scope has something below it.
 6. **Present** the doc list with one line each, and ask for one approval.
 7. **When the user approves:** set `status: approved` on those docs. The design is ready to build:
    > "Design approved. I'll build it now. I'll tag the code with `@sdd`, then run `sdd-verify`."
+
+   In a docs repo, build in a session opened in each code repo instead, so the work gets that repo's instructions, tooling and worktrees. Tell the user which docs each repo implements, for example "app_be: API-003, DB-002; app_fe: FE-004".
 
 ## Rules
 

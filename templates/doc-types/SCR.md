@@ -12,7 +12,7 @@ related: []
 
 ## Purpose and access
 
-- **Purpose:** what the user does here, and which requirements it implements (`REQ-NNN#FR-n`)
+- **Purpose:** what the user does here, and which requirements it implements (`REQ-NNN#FR-NNN`)
 - **Route / entry points:**
 - **Roles:**
 
@@ -30,12 +30,12 @@ related: []
 
 | ID | Name | Type | Required | Format / validation | Default | Notes |
 |---|---|---|---|---|---|---|
-| ITM-1 | | Input | No | | | |
-| ITM-2 | | Select | No | Options: … | | |
-| ITM-3 | | Button | — | | | Triggers EVT-1 |
-| ITM-4 | | Table | — | Columns below | | |
+| ITM-001 | | Input | No | | | |
+| ITM-002 | | Select | No | Options: … | | |
+| ITM-003 | | Button | — | | | Triggers EVT-001 |
+| ITM-004 | | Table | — | Columns below | | |
 
-### Table columns (ITM-4)
+### Table columns (ITM-004)
 
 | Column | Source | Format | Sortable |
 |---|---|---|---|
@@ -45,8 +45,8 @@ related: []
 
 | ID | Trigger | Behavior | Result |
 |---|---|---|---|
-| EVT-1 | Screen opens | Load … | Show ITM-4; empty → MSG-1 |
-| EVT-2 | ITM-3 clicked | Validate ITM-1..2, search | Refresh ITM-4 |
+| EVT-001 | Screen opens | Load … | Show ITM-004; empty → MSG-001 |
+| EVT-002 | ITM-003 clicked | Validate ITM-001..002, search | Refresh ITM-004 |
 
 ## States
 
@@ -58,7 +58,7 @@ related: []
 
 | ID | Type | Text | When |
 |---|---|---|---|
-| MSG-1 | info | | |
+| MSG-001 | info | | |
 
 ## Permissions per item
 

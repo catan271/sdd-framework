@@ -18,4 +18,4 @@ rev: 1
 
 | ID | Rule |
 |---|---|
-| BR-1 | Only admins can see other users' data. |
+| BR-001 | Only admins can see other users' data. |

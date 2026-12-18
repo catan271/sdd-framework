@@ -16,7 +16,7 @@ Admins need to find users quickly to support them.
 
 | Actor / role | Can |
 |---|---|
-| admin | Search and view all users (COM-SPEC-001#BR-1) |
+| admin | Search and view all users (COM-SPEC-001#BR-001) |
 
 ## Scope
 
@@ -27,11 +27,11 @@ Admins need to find users quickly to support them.
 
 | ID | Requirement |
 |---|---|
-| FR-1 | The system shall list users with name, email, status and created date. |
-| FR-2 | The system shall filter users by partial name and by status. |
+| FR-001 | The system shall list users with name, email, status and created date. |
+| FR-002 | The system shall filter users by partial name and by status. |
 
 ## Acceptance criteria
 
 | ID | Given / When / Then |
 |---|---|
-| AC-1 | Given 3 users named "An", "Anh", "Binh", when an admin searches "an", then "An" and "Anh" are listed. |
+| AC-001 | Given 3 users named "An", "Anh", "Binh", when an admin searches "an", then "An" and "Anh" are listed. |

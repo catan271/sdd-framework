@@ -12,7 +12,7 @@ related: [DB-001]
 `GET /api/users`
 
 - **Auth:** admin only
-- **Called by:** SCR-001#EVT-1, SCR-001#EVT-2
+- **Called by:** SCR-001#EVT-001, SCR-001#EVT-002
 
 ## Request
 

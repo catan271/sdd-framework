@@ -26,7 +26,7 @@ Each REQ doc covers one feature, meaning a capability a user or system recognize
 3. **Write the doc** from the template: `.sdd/rules/templates/REQ.md` if the project has one, otherwise `SDD_HOME/templates/doc-types/REQ.md`.
    - File: `docs/specs/REQ-NNN-short-name.md`. Use the next free number.
    - `status: review`, `rev: 1`, `uses:` the common docs it relies on.
-   - Number functional requirements (FR-n), business rules (BR-n) and acceptance criteria (AC-n). Each one should be testable, one statement per line.
+   - Number functional requirements (FR-NNN), business rules (BR-NNN) and acceptance criteria (AC-NNN). Each one should be testable, one statement per line.
    - Add new terms to `docs/glossary.md`.
 4. **Run `node .sdd/check.mjs check`** and fix any errors.
 5. **Present** each doc as its path plus a 2–3 line summary, any open questions, and one request for approval.

@@ -17,8 +17,8 @@ related: [API-NNN]
 
 ```
 PageComponent
-├── FilterForm      (SCR-NNN#ITM-1..3)
-└── ResultTable     (SCR-NNN#ITM-4)
+├── FilterForm      (SCR-NNN#ITM-001..003)
+└── ResultTable     (SCR-NNN#ITM-004)
 ```
 
 ## State
@@ -31,7 +31,7 @@ PageComponent
 
 | SCR event | Action | API |
 |---|---|---|
-| EVT-1 | | API-NNN |
+| EVT-001 | | API-NNN |
 
 ## Client-side validation and errors
 

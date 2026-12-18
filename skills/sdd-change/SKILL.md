@@ -10,6 +10,7 @@ description: Handle a change to existing behavior in an SDD project, from impact
 1. **Find what the request touches.**
    - Search `docs/` for the REQ, SCR, API or other docs involved.
    - For each one, run `node .sdd/check.mjs impact <ID>`, and run `trace <ID>` where you need the upstream picture.
+   - With a docs repo, do this from the docs repo: `impact` there lists code in every code repo. From a code repo you also see the other repos' tags, as far as they're checked out.
 2. **Show the impact** in one message:
    - **Changes:** each doc that changes, with one line on how.
    - **Review only:** docs downstream that probably stay the same but need a look.
@@ -23,7 +24,7 @@ description: Handle a change to existing behavior in an SDD project, from impact
    - **Removing something:** set `status: deprecated` and keep the file. Delete it only if it was never approved or implemented.
    - Run `check` after each layer. Before you ask for approval, the layer must have no errors and no `stale` warnings on docs in scope.
 4. **Get approval per layer** for the docs you changed. Then set `status: approved` again.
-5. **Build** the change in the code, keeping the `@sdd` tags current. Then run `sdd-verify`.
+5. **Build** the change in the code, keeping the `@sdd` tags current. Then run `sdd-verify`. With a docs repo, build in a session opened in each affected code repo.
 
 ## Rules
 

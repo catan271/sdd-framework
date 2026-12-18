@@ -32,3 +32,11 @@ Detailed designs list this doc under `uses` and document only where they deviate
 - Routing:
 - State management:
 - API client:
+
+## Per-environment settings
+
+Behavior that differs between environments is configuration, recorded here once. Don't write separate docs per environment. A feature enabled only in some environments says so in its REQ (for example "FR-003 applies only when flag X is on").
+
+| Setting | dev | stg | prd |
+|---|---|---|---|
+| | | | |

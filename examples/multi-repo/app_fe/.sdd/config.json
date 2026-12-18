@@ -1,0 +1,16 @@
+{
+  "sddVersion": "0.1.1",
+  "language": "en",
+  "docsDir": "../app_docs/docs",
+  "approvalRule": "error",
+  "code": { "dirs": ["../app_be/src", "src"] },
+  "types": {
+    "REQ": { "name": "Requirement", "layer": "specs", "dir": "docs/specs", "parents": [], "code": false },
+    "SCR": { "name": "Screen", "layer": "basic-design", "dir": "docs/basic-design/screens", "parents": ["REQ"], "requireParent": true, "code": false },
+    "API": { "name": "API endpoint", "layer": "detailed-design", "dir": "docs/detailed-design/api", "parents": ["REQ", "SCR"], "requireParent": true, "code": true },
+    "DB":  { "name": "Table / entity", "layer": "detailed-design", "dir": "docs/detailed-design/database", "parents": ["REQ", "SCR", "API"], "requireParent": true, "code": true },
+    "FE":  { "name": "Frontend design", "layer": "detailed-design", "dir": "docs/detailed-design/frontend", "parents": ["SCR"], "requireParent": true, "code": true },
+    "BE":  { "name": "Backend logic", "layer": "detailed-design", "dir": "docs/detailed-design/backend", "parents": ["REQ", "API"], "requireParent": true, "code": true },
+    "COM": { "name": "Common rules", "layer": "any", "dir": "docs/*/common", "parents": [], "code": false }
+  }
+}

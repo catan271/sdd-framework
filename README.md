@@ -108,6 +108,39 @@ docs/
 
 See [`examples/user-management`](examples/user-management) for a complete small project.
 
+### Systems split across repos
+
+When one system has several code repos (backend, frontend, mobile), the specs and designs belong to the whole system, so they live in one docs repo beside the code repos:
+
+```
+app_docs/                      # docs repo: .sdd/ + docs/ for the whole system
+  .sdd/config.json             #   doc types, language, rules, and "code": { "dirs": ["../app_be/src", "../app_fe/src", "../app_mb/lib"] }
+app_be/                        # code repo
+  .sdd/config.json             #   copy of the docs repo's config, paths relative to this repo:
+                               #   "docsDir": "../app_docs/docs", "code": { "dirs": ["src", "../app_fe/src", "../app_mb/lib"] }
+  .sdd/check.mjs, .sdd/rules/  #   checker, and rules for this repo's code only
+app_fe/  app_mb/               # same as app_be
+```
+
+- **Design in a session opened in the docs repo.** It reads the code repos for context; allow the agent to read outside the folder when the host asks. `impact` there lists code from every repo.
+- **Build in a session opened in each code repo.** That session gets the repo's own `AGENTS.md`, skills, tooling and worktrees, which a session opened elsewhere misses. Several repos can be built in parallel.
+- **From a code repo,** `check` reports that repo's `@sdd` tags against the docs. The agent doesn't write or approve docs there; doc changes go back to the docs repo through `sdd-change`.
+- **Paths:**
+  - Relative paths assume the repos sit side by side.
+  - Every repo carries the same config; only `docsDir` and `code.dirs` differ, because they're relative to each repo. A repo whose docs folder is elsewhere is a code repo: its `check` covers only the tags in its own folders. The docs repo's config is the reference, and a code repo whose doc types or `approvalRule` differ gets a `config-drift` warning.
+  - A teammate with a different layout overrides paths in `.sdd/config.local.json`, which is gitignored and can only set `docsDir` and `code.dirs`.
+  - CI can set `SDD_DOCS_DIR`.
+  - Git worktrees need nothing: when a relative path doesn't exist next to the worktree, it's retried from the main checkout, and the worktree's own code is checked.
+
+See [`examples/multi-repo`](examples/multi-repo).
+
+### Releases and environments
+
+The docs describe what the system must do; git records what runs where.
+- Tag the docs repo with the same release tag as the code repos, or keep matching branches (`develop`, `staging`, `main`) and merge docs with the code.
+- `status: approved` means approved to build, not deployed.
+- Settings that differ between dev, stg and prd go in one table in `COM-TECH-001`, not in separate docs.
+
 ### Doc frontmatter
 
 ```yaml
@@ -122,8 +155,8 @@ related: [SCR-003]     # see-also, no rules attached
 ---
 ```
 
-- Items inside a doc have local IDs (`ITM-3`, `EVT-1`, `FR-2`, `AC-1`, `MSG-1`). Refer to them from outside as `SCR-002#EVT-1`.
-- Code that implements a doc carries a comment like `// @sdd FE-002 SCR-002#EVT-1`, at the declaration of a component, handler, service or model.
+- Items inside a doc have local IDs (`ITM-003`, `EVT-001`, `FR-002`, `AC-001`, `MSG-001`). Refer to them from outside as `SCR-002#EVT-001`.
+- Code that implements a doc carries a comment like `// @sdd FE-002 SCR-002#EVT-001`, at the declaration of a component, handler, service or model.
 - The frontmatter is a YAML subset: `key: value`, `key: [a, b]`, or a `- item` list.
 
 ### Checker
@@ -147,6 +180,9 @@ node .sdd/check.mjs coverage         # REQ/SCR with nothing derived; code-type d
 | `unpinned` | warning | A parent link without `@rev` |
 | `unapproved-impl`, `deprecated-tag`, `deprecated-ref` | warning | Code or docs rely on something that isn't approved, or is deprecated |
 | `no-id` | warning | A file has frontmatter but no `id` |
+| `missing-code-dir` | warning | A code folder in another repo (`../app_be/src`) doesn't exist, usually because that repo isn't checked out, so its tags aren't checked |
+| `no-own-code` | warning | In a code repo, `code.dirs` lists no folder inside the repo, so none of its code is checked |
+| `config-drift` | warning | In a code repo, the doc types or `approvalRule` differ from the docs repo's config |
 
 Optional enforcement:
 - `templates/extras/pre-commit` (git hook)
@@ -162,7 +198,8 @@ These steps are also in the `sdd-init` skill. In short:
 
 **Who owns which file:**
 - **Framework-owned** (replace on update, never edit in a project): `.sdd/check.mjs`, and the `AGENTS.md` block between `<!-- sdd:start -->` and `<!-- sdd:end -->`.
-- **Project-owned** (never overwrite): `.sdd/config.json`, `.sdd/rules/**`, `docs/**`.
+- **Project-owned** (never overwrite): `.sdd/config.json`, `.sdd/config.local.json` (gitignored path overrides), `.sdd/rules/**`, `docs/**`.
+- **Docs repo + code repos:** each repo is set up and updated from a session opened in it. A code repo uses `templates/code-repo/`.
 
 **Adapting.** Change the project, never the framework:
 - **Doc types, parents, code folders, language, approval strictness:** edit `.sdd/config.json`.

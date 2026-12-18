@@ -11,10 +11,10 @@ rev: 1
 
 | Component | Behavior |
 |---|---|
-| Table | 20 rows per page; empty state shows MSG-1 |
+| Table | 20 rows per page; empty state shows MSG-001 |
 
 ## Messages
 
 | ID | Type | Text |
 |---|---|---|
-| MSG-1 | info | No data found. |
+| MSG-001 | info | No data found. |

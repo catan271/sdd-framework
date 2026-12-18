@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 
 const USAGE = `sdd-check ${VERSION}
 Usage: node sdd-check.mjs <command> [ID] [--root <dir>] [--json]
@@ -18,7 +18,13 @@ Commands:
   coverage       docs nothing builds on yet, and code-required docs without @sdd tags
   version        print the checker version
 
---root defaults to the nearest folder (upward from the current one) holding .sdd/config.json.`;
+--root defaults to the nearest folder (upward from the current one) holding .sdd/config.json.
+
+Multi-repo: docsDir and code.dirs may point into sibling repos ("../app_docs/docs",
+"../app_be/src"). A repo whose docs folder is elsewhere checks only the tags in its own
+folders. Paths can be overridden in .sdd/config.local.json (gitignored: "docsDir",
+"code.dirs"), and the docs folder also with the SDD_DOCS_DIR environment variable. In a git worktree, relative paths that don't exist
+are retried from the main checkout.`;
 
 const STATUSES = ['draft', 'review', 'approved', 'deprecated'];
 const ID_RE = /^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$/;
@@ -43,17 +49,65 @@ export function findRoot(start) {
   }
 }
 
+const configFile = dir => path.join(dir, '.sdd', 'config.json');
+const hasConfig = dir => fs.existsSync(configFile(dir));
+const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
+const codeConfig = code => ({ ...DEFAULT_CODE, ...(code || {}) });
+const norm = p => { try { p = fs.realpathSync(p); } catch { p = path.resolve(p); } return process.platform === 'win32' ? p.toLowerCase() : p; };
+// Path of `child` inside `parent`, or null when it is outside.
+const inside = (child, parent) => {
+  const r = path.relative(norm(parent), norm(child));
+  return r.startsWith('..') || path.isAbsolute(r) ? null : r;
+};
+
+// Every repo has a full config. docsDir and code.dirs are relative to the repo and may point
+// into sibling repos ("../app_docs/docs", "../app_be/src").
 export function loadConfig(root) {
-  const file = path.join(root, '.sdd', 'config.json');
-  const cfg = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const file = configFile(root);
+  const cfg = readJson(file);
   if (!cfg.types || typeof cfg.types !== 'object') throw new Error(`${file}: "types" is required`);
   return {
     docsDir: cfg.docsDir || 'docs',
     approvalRule: cfg.approvalRule === 'warn' ? 'warn' : 'error',
     types: cfg.types,
-    code: { ...DEFAULT_CODE, ...(cfg.code || {}) },
+    code: codeConfig(cfg.code),
   };
 }
+
+// Inside a git worktree, .git is a file pointing into the main checkout's .git folder.
+// Returns the main checkout's folder, or null when `dir` is not a linked worktree.
+export function mainCheckout(dir) {
+  const dotgit = path.join(dir, '.git');
+  try { if (!fs.statSync(dotgit).isFile()) return null; } catch { return null; }
+  const m = fs.readFileSync(dotgit, 'utf8').match(/^gitdir:\s*(.+)$/m);
+  if (!m) return null;
+  const gitdir = path.resolve(dir, m[1].trim());
+  const commondir = path.join(gitdir, 'commondir');
+  const common = fs.existsSync(commondir)
+    ? path.resolve(gitdir, fs.readFileSync(commondir, 'utf8').trim())
+    : path.resolve(gitdir, '..', '..');
+  return path.basename(common) === '.git' ? path.dirname(common) : null; // submodules are not worktrees
+}
+
+// Local overrides (gitignored) may only change paths, never rules.
+function readLocal(dir) {
+  const file = path.join(dir, '.sdd', 'config.local.json');
+  if (!fs.existsSync(file)) return {};
+  const { docsDir, code } = readJson(file);
+  return { docsDir, codeDirs: code?.dirs };
+}
+
+// A configured path, relative to the repo. In a worktree, a path that doesn't exist next to
+// the worktree is retried from the main checkout.
+function resolveFrom(bases, p) {
+  const candidates = bases.map(b => path.resolve(b, p));
+  return candidates.find(c => fs.existsSync(c)) ?? candidates[0];
+}
+
+// Key-order-independent JSON, to compare configs.
+const canonical = v => (Array.isArray(v) ? `[${v.map(canonical).join(',')}]`
+  : v && typeof v === 'object' ? `{${Object.keys(v).sort().map(k => `${JSON.stringify(k)}:${canonical(v[k])}`).join(',')}}`
+    : JSON.stringify(v));
 
 // Frontmatter subset: `key: scalar`, `key: [a, b]`, or `key:` followed by `  - item` lines.
 export function parseFrontmatter(text) {
@@ -91,14 +145,64 @@ function walk(dir, onFile, exclude = []) {
   }
 }
 
-export function loadProject(root) {
-  const config = loadConfig(root);
+// A repo either owns the docs (docsDir is inside it) or is a code repo whose docsDir points
+// into the docs repo ("../app_docs/docs"). Either way its code.dirs may point into sibling repos.
+//   docs  checks every doc and every tag it can see
+//   code  checks every doc, but only the tags in its own folders
+// Paths in results are relative to `base`, the repo the checker runs in.
+export function loadProject(start) {
+  const base = path.resolve(start);
+  const config = loadConfig(base);
   const issues = [];
-  const docs = new Map();
-  const rel = p => path.relative(root, p).split(path.sep).join('/');
   const add = (level, code, file, msg, extra = {}) => issues.push({ level, code, file, msg, ...extra });
+  const rel = p => path.relative(base, p).split(path.sep).join('/') || '.';
 
-  walk(path.join(root, config.docsDir), file => {
+  const bases = [base, mainCheckout(base)].filter(Boolean);
+  const pickLocal = key => {
+    for (const b of bases) { const v = readLocal(b)[key]; if (v) return { base: b, value: v }; }
+    return null;
+  };
+
+  // Docs folder: SDD_DOCS_DIR, then config.local.json, then config.json.
+  const localDocs = pickLocal('docsDir');
+  const docsPath = process.env.SDD_DOCS_DIR ? path.resolve(process.env.SDD_DOCS_DIR)
+    : localDocs ? path.resolve(localDocs.base, localDocs.value)
+      : resolveFrom(bases, config.docsDir);
+  const mode = bases.some(b => inside(docsPath, b) != null) ? 'docs' : 'code';
+  if (mode === 'code' && !fs.existsSync(docsPath)) {
+    throw new Error(`docs folder not found: ${docsPath}. Fix "docsDir", or override it in .sdd/config.local.json or SDD_DOCS_DIR.`);
+  }
+
+  // Code folders. Folders inside this repo (or inside its main checkout, when this is a
+  // worktree) are scanned here and marked as this repo's own.
+  const localCode = pickLocal('codeDirs');
+  const dirs = localCode ? localCode.value.map(d => path.resolve(localCode.base, d))
+    : config.code.dirs.map(d => resolveFrom(bases, d));
+  const sources = [];
+  for (const dir of dirs) {
+    const own = bases.find(b => inside(dir, b) != null);
+    if (own) { sources.push({ dir: path.join(base, inside(dir, own)), self: true }); continue; }
+    if (!fs.existsSync(dir)) {
+      if (mode === 'docs') add('warning', 'missing-code-dir', rel(dir), 'code folder not found (is that repo checked out?), so its @sdd tags are not checked');
+      continue;
+    }
+    sources.push({ dir, self: false });
+  }
+
+  if (mode === 'code') {
+    if (!sources.some(s => s.self)) add('warning', 'no-own-code', '.sdd/config.json', 'code.dirs lists no folder in this repo, so none of its code is checked');
+    // Each repo carries a full copy of the config; the docs repo's copy is the reference.
+    const docsRepo = findRoot(docsPath);
+    if (docsRepo && !bases.some(b => inside(docsRepo, b) === '')) {
+      const ref = loadConfig(docsRepo);
+      if (canonical(ref.types) !== canonical(config.types) || ref.approvalRule !== config.approvalRule) {
+        add('warning', 'config-drift', '.sdd/config.json', `doc types or approvalRule differ from ${rel(configFile(docsRepo))}; copy them from the docs repo`);
+      }
+    }
+  }
+
+  const docs = new Map();
+  walk(docsPath, file => {
     if (!file.endsWith('.md')) return;
     const text = fs.readFileSync(file, 'utf8');
     const fm = parseFrontmatter(text);
@@ -127,9 +231,9 @@ export function loadProject(root) {
   });
 
   const tags = [];
-  const tagRe = new RegExp(`${config.code.tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+([^\\n]*)`, 'g');
-  for (const d of config.code.dirs) {
-    walk(path.join(root, d), file => {
+  for (const src of sources) {
+    const tagRe = new RegExp(`${config.code.tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+([^\\n]*)`, 'g');
+    walk(src.dir, file => {
       if (!config.code.extensions.includes(path.extname(file))) return;
       const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
       lines.forEach((line, i) => {
@@ -137,13 +241,16 @@ export function loadProject(root) {
           for (const tok of m[1].split(/[\s,]+/)) {
             const rm = tok.match(REF_RE);
             if (!rm) break; // refs end at the first token that is not one
-            tags.push({ id: rm[1], anchor: rm[2] || null, raw: tok, file: rel(file), line: i + 1 });
+            tags.push({ id: rm[1], anchor: rm[2] || null, raw: tok, tag: config.code.tag, self: src.self, file: rel(file), line: i + 1 });
           }
         }
       });
     }, config.code.exclude);
   }
-  return { root, config, docs, tags, issues };
+  return {
+    root: base, mode, docsPath, config, docs, tags, issues,
+    context: { mode, docsDir: rel(docsPath), codeDirs: sources.map(s => rel(s.dir)) },
+  };
 }
 
 // ---------- check ----------
@@ -199,11 +306,12 @@ export function check(project) {
   };
   for (const id of docs.keys()) if (!state.has(id)) visit(id, [id]);
 
-  for (const tag of tags) {
+  // From a code repo, report only that repo's tags; the docs repo checks the others.
+  for (const tag of tags.filter(t => project.mode !== 'code' || t.self)) {
     const at = { file: tag.file, line: tag.line };
     const target = docs.get(tag.id);
-    if (!target) { issues.push({ level: 'error', code: 'unknown-tag', ...at, msg: `${config.code.tag} ${tag.raw}: ${tag.id} does not exist` }); continue; }
-    if (tag.anchor && !hasAnchor(target, tag.anchor)) issues.push({ level: 'error', code: 'missing-anchor', ...at, msg: `${config.code.tag} ${tag.raw}: ${tag.anchor} not found in ${tag.id}` });
+    if (!target) { issues.push({ level: 'error', code: 'unknown-tag', ...at, msg: `${tag.tag} ${tag.raw}: ${tag.id} does not exist` }); continue; }
+    if (tag.anchor && !hasAnchor(target, tag.anchor)) issues.push({ level: 'error', code: 'missing-anchor', ...at, msg: `${tag.tag} ${tag.raw}: ${tag.anchor} not found in ${tag.id}` });
     if (target.status === 'deprecated') issues.push({ level: 'warning', code: 'deprecated-tag', ...at, msg: `${tag.id} is deprecated but still tagged in code` });
     else if (target.status !== 'approved') issues.push({ level: 'warning', code: 'unapproved-impl', ...at, msg: `code implements ${tag.id}, which is ${target.status}, not approved` });
   }
@@ -301,8 +409,11 @@ const fmtIssue = i => `${i.level === 'error' ? 'ERROR' : 'WARN '} [${i.code}] ${
 const fmtDoc = d => `${d.depth ? '  ' : ''}${d.id} [${d.status} r${d.rev}] ${d.title}  (${d.file})${d.depth > 1 ? `  via ${d.via}` : ''}`;
 const fmtCode = c => `  ${c.file}:${c.lines.join(',')}  ${c.refs.join(' ')}`;
 
-function printText(cmd, r) {
+function printText(cmd, r, ctx) {
   const out = [];
+  if (ctx.mode === 'code' || ctx.docsDir.startsWith('..') || ctx.codeDirs.some(d => d.startsWith('..'))) {
+    out.push(`[${ctx.mode} repo] docs: ${ctx.docsDir}; code: ${ctx.codeDirs.join(', ') || '(none)'}`);
+  }
   if (cmd === 'check') {
     for (const i of [...r.errors, ...r.warnings]) out.push(fmtIssue(i));
     out.push(`${r.errors.length} error(s), ${r.warnings.length} warning(s)`);
@@ -341,16 +452,17 @@ function main(argv) {
     return 2;
   }
   let result;
+  let project;
   try {
-    const project = loadProject(projectRoot);
+    project = loadProject(projectRoot);
     result = cmd === 'check' ? check(project) : cmd === 'coverage' ? coverage(project)
       : cmd === 'impact' ? impact(project, id) : trace(project, id);
   } catch (err) {
     console.error(`sdd-check: ${err.message}`);
     return 2;
   }
-  if (json) console.log(JSON.stringify({ version: VERSION, command: cmd, ...result }, null, 2));
-  else printText(cmd, result);
+  if (json) console.log(JSON.stringify({ version: VERSION, command: cmd, context: project.context, ...result }, null, 2));
+  else printText(cmd, result, project.context);
   return cmd === 'check' && result.errors.length ? 1 : 0;
 }
 

@@ -22,18 +22,18 @@ description: Check that code matches the approved SDD docs, add @sdd tags, and r
    - **SCR / FE:** items (type, required, format, default), events (validation, calls, navigation, messages and their text), states, permissions.
    - **API:** path, method, auth, request and response fields, error codes, validation.
    - **DB:** columns, types, nullability, defaults, indexes and constraints against the migrations and models.
-   - **BE:** flow steps, transactions, the business rules (BR-n) that apply.
-   - **REQ:** each acceptance criterion (AC-n) has a test or a manual check you actually ran.
+   - **BE:** flow steps, transactions, the business rules (BR-NNN) that apply.
+   - **REQ:** each acceptance criterion (AC-NNN) has a test or a manual check you actually ran.
 
    Run the project's tests if it has them.
 4. **Report** one table: `Doc#anchor | Expected | Found | Verdict`. The verdict is one of:
    - **match**
    - **code wrong:** fix it now. The code breaks approved docs, so this is a bug.
-   - **doc outdated:** the code is intended. Propose the doc change through `sdd-change`. Don't edit approved docs yourself.
+   - **doc outdated:** the code is intended. Propose the doc change through `sdd-change`. Don't edit approved docs yourself. In a code repo, list the proposed changes for the user to make in the docs repo.
    - **unclear:** ask the user.
 
    List only the mismatches, plus a count of the matches.
-5. **Run `check` and `coverage`.** Finish with no errors, every in-scope doc whose type has `code: true` tagged, and no `unapproved-impl` warnings in scope.
+5. **Run `check` and `coverage`.** In a code repo, `check` covers this repo's tags, and `coverage` lists docs untagged in every repo checked out; judge only the docs this repo implements. Finish with no errors, every in-scope doc whose type has `code: true` tagged, and no `unapproved-impl` warnings in scope.
 
 ## Rules
 

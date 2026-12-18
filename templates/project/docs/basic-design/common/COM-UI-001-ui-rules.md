@@ -35,7 +35,7 @@ Every screen follows these rules unless its SCR doc says otherwise. Screens list
 
 | ID | Type | Text |
 |---|---|---|
-| MSG-1 | error | |
+| MSG-001 | error | |
 
 ## Formats
 

@@ -13,7 +13,7 @@ related: [DB-NNN]
 `GET /api/v1/...`
 
 - **Auth / permission:**
-- **Called by:** `SCR-NNN#EVT-n`
+- **Called by:** `SCR-NNN#EVT-NNN`
 
 ## Request
 

@@ -12,6 +12,11 @@ Once per session, before the first code change, check for `.sdd/config.json` at 
 - **Missing:** SDD is off for this project. Work as you normally would. Load `sdd-init` only if the user asks to set up SDD.
 - **Present:** the rules below apply. If its `sddVersion` is older than the installed framework version, tell the user once and offer `sdd-init` (update).
 
+The config shows the layout:
+- **Single repo:** docs and code together.
+- **Docs repo** (`code.dirs` point into sibling repos, such as `../app_be/src`): design here. Read those repos' code for context; build in sessions opened in them, which have their own instructions and tooling.
+- **Code repo** (`docsDir` points into the docs repo, such as `../app_docs/docs`; `.sdd/config.local.json` may override it): build here from approved docs. The config is a copy of the docs repo's; read the docs repo's `.sdd/rules/` too. Don't write or approve docs from here: if one is wrong or missing, stop and say so; the change goes through `sdd-change` in the docs repo.
+
 ## When the workflow applies
 
 **Applies:** a new feature, or a change to behavior that users or other systems can see: screens, APIs, data, business rules, permissions, messages.
@@ -59,7 +64,9 @@ The project's `.sdd/config.json` is the source of truth for doc types and folder
 
 ## Project rules
 
-Before writing docs, read `.sdd/config.json` and every file in `.sdd/rules/`. Project rules override the layer skills.
+Before writing docs, read `.sdd/config.json` and every file in `.sdd/rules/`. Project rules override the layer skills. In a code repo, read the docs repo's `.sdd/rules/` too; this repo's rules win for its own code.
+
+Paths in the skills (`docs/specs/`, ...) are relative to the docs repo when docs live in a separate repo.
 
 Write docs in the config's `language`. IDs, frontmatter keys and file names stay in English.
 
@@ -77,7 +84,7 @@ related: [SCR-003]     # see-also, no rules attached
 ---
 ```
 
-- Items inside a doc get local IDs such as `ITM-003`, `EVT-001`, `FR-2`, `AC-1`. Refer to one from outside as `SCR-002#EVT-001`.
+- Items inside a doc get local IDs such as `ITM-003`, `EVT-001`, `FR-002`, `AC-001`. Refer to one from outside as `SCR-002#EVT-001`.
 - Code that implements a doc carries a tag comment: `// @sdd FE-002 SCR-002#EVT-001`.
 
 ## Checker

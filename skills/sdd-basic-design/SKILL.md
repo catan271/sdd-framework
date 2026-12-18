@@ -24,9 +24,9 @@ Rules shared by all screens go in `COM` docs under `docs/basic-design/common/`: 
    - confirmations
 3. **Write the doc** from the template: `.sdd/rules/templates/SCR.md` if the project has one, otherwise `SDD_HOME/templates/doc-types/SCR.md`.
    - File: `docs/basic-design/screens/SCR-NNN-short-name.md`.
-   - `parents: [REQ-xxx@<rev>]` and `uses: [COM-UI-...]`.
-   - Give every element an item ID (ITM-n) and every interaction an event ID (EVT-n). Events say what happens: validation, which data is loaded or saved, navigation, and which message appears.
-   - Reference functional requirements where they're implemented, for example "implements REQ-002#FR-3".
+   - `status: review`, `rev: 1`, `parents: [REQ-xxx@<rev>]` and `uses: [COM-UI-...]`.
+   - Give every element an item ID (ITM-NNN) and every interaction an event ID (EVT-NNN). Events say what happens: validation, which data is loaded or saved, navigation, and which message appears.
+   - Reference functional requirements where they're implemented, for example "implements REQ-002#FR-003".
 4. **Update `docs/basic-design/screen-list.md`:** the screen table and the transition diagram.
 5. **Run `node .sdd/check.mjs check`** and fix any errors.
 6. **Present** each screen as its path and a 2–3 line summary, plus any new common rules. Ask for one approval.
@@ -36,4 +36,4 @@ Rules shared by all screens go in `COM` docs under `docs/basic-design/common/`: 
 
 - Describe behavior a tester could check without reading code. Leave out component libraries, state management and endpoint paths; those belong in detailed design.
 - A layout sketch is optional. A short ASCII block or a list of regions is enough. Don't spend effort on visual mockups unless the project's rules ask for them.
-- Messages get IDs (`MSG-n` in the doc, or a shared ID from a common doc). Write the exact text in the doc language.
+- Messages get IDs (`MSG-NNN` in the doc, or a shared ID from a common doc). Write the exact text in the doc language.

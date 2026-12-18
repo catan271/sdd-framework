@@ -25,7 +25,7 @@ sequenceDiagram
 
 | Step | What happens | Rule |
 |---|---|---|
-| 1 | | REQ-NNN#BR-n |
+| 1 | | REQ-NNN#BR-NNN |
 
 ## Transactions and consistency
 

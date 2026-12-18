@@ -16,5 +16,5 @@ related: [API-001]
 
 | SCR event | Action | API |
 |---|---|---|
-| EVT-1 | fetch on mount | API-001 |
-| EVT-2 | fetch with filters, page = 1 | API-001 |
+| EVT-001 | fetch on mount | API-001 |
+| EVT-002 | fetch with filters, page = 1 | API-001 |
