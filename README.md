@@ -22,6 +22,8 @@ It's deliberately light:
 
 Agents build code their usual way, then verify it against the docs.
 
+Screens can get a clickable HTML prototype with fake data. It is part of basic design, approved with the screen's SCR doc, and never becomes production code.
+
 ---
 
 ## Install
@@ -102,7 +104,7 @@ AGENTS.md                  # contains the <!-- sdd:start --> … <!-- sdd:end --
 docs/
 ├── README.md, glossary.md
 ├── specs/                 # REQ-*.md, common/COM-SPEC-*.md
-├── basic-design/          # screens/SCR-*.md, screen-list.md, common/COM-UI-*.md
+├── basic-design/          # screens/SCR-*.md, prototypes/*.html (optional), screen-list.md, common/COM-UI-*.md
 └── detailed-design/       # api/ database/ frontend/ backend/ common/
 ```
 

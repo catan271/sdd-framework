@@ -2,6 +2,16 @@
 
 Each version lists the **Migration** steps a project needs when it updates to that version. The `sdd-init` skill (update mode) follows them in order, from the project's `sddVersion` up to the new version. "None" means only the framework files are replaced (`.sdd/check.mjs` and the `AGENTS.md` block).
 
+## 0.1.2
+
+Prototypes in basic design.
+
+- `sdd-basic-design` can build a clickable prototype for a screen, when the user or `.sdd/rules/` asks for one: a self-contained HTML file with fake data in `docs/basic-design/prototypes/`, linked from the SCR doc's Layout section. It is built alongside the SCR doc and approved with it. The SCR doc stays the source of truth, and the prototype never becomes production code or carries `@sdd` tags.
+- The SCR template has a prototype link line. The `AGENTS.md` block mentions prototypes.
+- `sdd-change` lists prototypes linked from changed SCR docs in the impact summary. `sdd-init` asks whether prototypes are made on request (default) or for every new screen, and writes `.sdd/rules/prototypes.md` for the latter.
+
+**Migration:** none. Set `sddVersion` to `0.1.2`, replace `.sdd/check.mjs` and the `AGENTS.md` block. Existing SCR docs need no change; a project with its own `.sdd/rules/templates/SCR.md` may add the prototype link line if it wants prototypes.
+
 ## 0.1.1
 
 Multi-repo layout: one docs repo for a whole system, and code repos (backend, frontend, mobile) that point to it.

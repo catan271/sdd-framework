@@ -41,6 +41,7 @@ Pick the mode:
    - Doc language (`en`, `ja`, `vi`, ...).
    - Code folders to scan for `@sdd` tags. For a docs repo, these are paths into the code repos (`../app_be/src`).
    - Doc types. Start from the defaults and propose removals or additions that fit: no UI means drop SCR and FE; batch jobs means add BAT. A new type needs a prefix, a name, allowed parents, `requireParent`, and `code` (true when code should be tagged with it).
+   - Screen prototypes (only when SCR is kept): **on request** (default), or **for every new screen**.
    - Existing docs:
      - **Progressive** (default): leave them, and write SDD docs only for what gets touched.
      - **Migrate:** convert them now. This is a separate task you plan with the user.
@@ -52,6 +53,7 @@ Pick the mode:
      - Docs repo: `code.dirs` lists the code repos' folders (`"../app_be/src"`).
      - Code repo: copy the docs repo's `config.json`, then rewrite `docsDir` and every `code.dirs` entry relative to this repo. For example, in `app_be`: `"docsDir": "../app_docs/docs"`, `"dirs": ["src", "../app_fe/src"]`. Don't copy `templates/project/`; use `templates/code-repo/` for the rules README and `AGENTS.md` block.
    - If the repo uses git, add `.sdd/*.local.json` to `.gitignore`.
+   - If prototypes are for every new screen, write `.sdd/rules/prototypes.md` saying so (not for a code repo).
    - Put the template's `AGENTS.block.md` (`SDD_HOME/templates/AGENTS.block.md`, or `SDD_HOME/templates/code-repo/AGENTS.block.md` for a code repo) into `AGENTS.md`. Create the file if it's missing. If the block already exists, replace it.
    - If `CLAUDE.md` exists and doesn't mention `AGENTS.md`, add the line `@AGENTS.md` to it.
    - Translate the headings of the starter docs into the chosen language (not for a code repo, which has no docs).

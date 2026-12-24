@@ -33,7 +33,7 @@ If you can't tell, ask once.
 | Layer | Folder | Doc types | Skill |
 |---|---|---|---|
 | Specs | `docs/specs/` | REQ, COM | `sdd-specs` |
-| Basic design | `docs/basic-design/` | SCR, COM | `sdd-basic-design` |
+| Basic design | `docs/basic-design/` | SCR, COM, optional HTML prototypes | `sdd-basic-design` |
 | Detailed design | `docs/detailed-design/` | API, DB, FE, BE, COM | `sdd-detailed-design` |
 | Implementation | the code | `@sdd` tags | your normal way of building |
 | Verification | | | `sdd-verify` |

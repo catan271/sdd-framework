@@ -15,6 +15,7 @@ description: Handle a change to existing behavior in an SDD project, from impact
    - **Changes:** each doc that changes, with one line on how.
    - **Review only:** docs downstream that probably stay the same but need a look.
    - **Code:** files from the `impact` output.
+   - **Prototypes:** any linked from a changed SCR doc (`impact` doesn't list them). Propose whether to update each one.
    - **Questions:** batched, each with a proposed answer.
 
    Ask the user to confirm the scope.

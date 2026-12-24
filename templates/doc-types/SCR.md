@@ -18,6 +18,8 @@ related: []
 
 ## Layout
 
+Prototype: [SCR-NNN-short-name.html](../prototypes/SCR-NNN-short-name.html) (delete this line if there is none)
+
 ```
 +----------------------------------+
 | Breadcrumb: Home > ...           |

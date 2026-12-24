@@ -5,7 +5,7 @@ This project uses spec-driven development (SDD). The docs come first. Code is wr
 | Layer | Folder | Doc types |
 |---|---|---|
 | Specs: what and why | `specs/` | REQ, COM |
-| Basic design: what users see and do | `basic-design/` | SCR, COM |
+| Basic design: what users see and do | `basic-design/` | SCR, COM, prototypes (optional HTML) |
 | Detailed design: how it's built | `detailed-design/` | API, DB, FE, BE, COM |
 
 - Every doc has frontmatter: `id`, `title`, `status` (draft / review / approved / deprecated), `rev`, `parents`, `uses`, `related`.
