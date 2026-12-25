@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { loadProject, check, impact, coverage, mainCheckout } from '../scripts/sdd-check.mjs';
 import { buildBootstrap } from '../lib/bootstrap.mjs';
 
@@ -186,6 +187,8 @@ test('every manifest carries the same version', async () => {
     '.claude-plugin/plugin.json': json('.claude-plugin/plugin.json').version,
     '.claude-plugin/marketplace.json': json('.claude-plugin/marketplace.json').plugins[0].version,
     '.codex-plugin/plugin.json': json('.codex-plugin/plugin.json').version,
+    '.antigravity-plugin/plugin.json': json('.antigravity-plugin/plugin.json').version,
+    '.cursor-plugin/plugin.json': json('.cursor-plugin/plugin.json').version,
     'templates/project/.sdd/config.json': json('templates/project/.sdd/config.json').sddVersion,
     'examples/multi-repo/app_docs/.sdd/config.json': json('examples/multi-repo/app_docs/.sdd/config.json').sddVersion,
     'examples/multi-repo/app_be/.sdd/config.json': json('examples/multi-repo/app_be/.sdd/config.json').sddVersion,
@@ -195,9 +198,17 @@ test('every manifest carries the same version', async () => {
   assert.match(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8'), new RegExp(`## ${versions['package.json'].replace(/\./g, '\\.')}`));
 });
 
+test('session-start hook prints each host\'s output shape', () => {
+  const run = file => JSON.parse(execFileSync(process.execPath, [path.join(here, '..', 'hooks', file)], { encoding: 'utf8' }));
+  assert.ok(run('session-start.mjs').hookSpecificOutput.additionalContext.includes('sdd-framework:sdd-specs'));
+  assert.ok(run('antigravity-session-start.mjs').injectSteps[0].userMessage.includes('sdd-framework:sdd-specs'));
+  assert.ok(run('cursor-session-start.mjs').additional_context.includes('"sdd-specs"'));
+});
+
 test('bootstrap embeds the entry skill without frontmatter', () => {
-  const b = buildBootstrap('claude');
+  const b = buildBootstrap();
   assert.ok(b.includes('# Spec-driven development (SDD)'));
   assert.ok(!b.includes('description: Spec-driven'));
   assert.ok(b.includes('sdd-framework:sdd-specs'));
+  assert.ok(!buildBootstrap('bare').includes('sdd-framework:sdd-specs'));
 });

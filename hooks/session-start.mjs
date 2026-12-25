@@ -1,11 +1,11 @@
-// SessionStart hook for Claude Code and Codex: prints the SDD bootstrap as additional context.
-// Both hosts accept the same hookSpecificOutput shape. Never fail the session over this hook.
+// SessionStart hook in the common hookSpecificOutput shape (Claude Code, Codex): prints the SDD bootstrap
+// as additional context. Hosts with another shape get their own <host>-session-start.mjs.
+// Never fail the session over this hook.
 import { buildBootstrap } from '../lib/bootstrap.mjs';
 
 try {
-  const host = process.argv.includes('--codex') ? 'codex' : 'claude';
   process.stdout.write(JSON.stringify({
-    hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: buildBootstrap(host) },
+    hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: buildBootstrap() },
   }));
 } catch (err) {
   process.stderr.write(`[sdd-framework] bootstrap failed: ${err.message}\n`);

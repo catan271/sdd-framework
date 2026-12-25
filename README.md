@@ -1,6 +1,6 @@
 # SDD Framework
 
-Spec-driven development for AI coding agents (Claude Code, Codex, OpenCode).
+Spec-driven development for AI coding agents (Claude Code, Codex, OpenCode, Antigravity, Cursor).
 
 The agent writes and maintains layered docs, and **you approve each layer before the next one starts**:
 
@@ -29,6 +29,8 @@ Screens can get a clickable HTML prototype with fake data. It is part of basic d
 ## Install
 
 The plugin adds the skills and injects a short set of rules at the start of every session. The rules do nothing in projects without `.sdd/config.json`.
+
+Requires Node 18+ on `PATH`: the checker runs on it, and so do the session-start hooks of Claude Code, Codex, Antigravity and Cursor. Without Node the hooks are skipped and the skills still load, but the rules aren't injected at session start.
 
 ### Claude Code
 
@@ -62,6 +64,26 @@ codex plugin marketplace add catan271/sdd-framework
 2. When Codex asks, review and trust its SessionStart hook. Codex skips plugin hooks until you trust them.
 
 To update: `codex plugin marketplace upgrade sdd-framework`.
+
+### Antigravity (App, CLI, IDE)
+
+```bash
+agy plugin install https://github.com/catan271/sdd-framework
+```
+
+- For a local checkout: `agy plugin install D:/path/to/sdd-framework`
+- Standalone Antigravity IDE, or without the CLI: clone the repo into `~/.gemini/config/plugins/sdd-framework` (all workspaces) or `.agents/plugins/sdd-framework` (one project).
+- Check what loaded with `agy plugin list`. In the CLI, `/hooks` shows the SessionStart hook.
+
+### Cursor
+
+Clone the repo into Cursor's local plugins folder, then restart Cursor or run **Developer: Reload Window**:
+
+```bash
+git clone https://github.com/catan271/sdd-framework ~/.cursor/plugins/local/sdd-framework
+```
+
+Clone it there directly: Cursor skips symlinks that point outside that folder. To update, `git pull` in that folder and reload.
 
 ### Any other agent (no plugin)
 
@@ -116,12 +138,16 @@ See [`examples/user-management`](examples/user-management) for a complete small 
 When one system has several code repos (backend, frontend, mobile), the specs and designs belong to the whole system, so they live in one docs repo beside the code repos:
 
 ```
-app_docs/                      # docs repo: .sdd/ + docs/ for the whole system
-  .sdd/config.json             #   doc types, language, rules, and "code": { "dirs": ["../app_be/src", "../app_fe/src", "../app_mb/lib"] }
+app_docs/                      # docs repo: specs and designs for the whole system
+  .sdd/config.json             #   doc types, language, and "code": { "dirs": ["../app_be/src", "../app_fe/src", "../app_mb/lib"] }
+  .sdd/check.mjs               #   checker: every doc, plus the tags in all code repos
+  .sdd/rules/                  #   rules for the whole system
+  docs/
 app_be/                        # code repo
   .sdd/config.json             #   copy of the docs repo's config, paths relative to this repo:
                                #   "docsDir": "../app_docs/docs", "code": { "dirs": ["src", "../app_fe/src", "../app_mb/lib"] }
-  .sdd/check.mjs, .sdd/rules/  #   checker, and rules for this repo's code only
+  .sdd/check.mjs               #   checker: this repo's @sdd tags against the docs
+  .sdd/rules/                  #   rules for this repo's code only; the docs repo's rules still apply
 app_fe/  app_mb/               # same as app_be
 ```
 

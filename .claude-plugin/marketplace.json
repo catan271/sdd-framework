@@ -6,7 +6,7 @@
     {
       "name": "sdd-framework",
       "description": "Spec-driven development for AI agents: layered docs with traceable IDs, approval gates and a checker.",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "source": "./"
     }
   ]

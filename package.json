@@ -1,7 +1,7 @@
 {
   "name": "sdd-framework",
-  "version": "0.1.3",
-  "description": "Spec-driven development framework for AI agents (Claude Code, Codex, OpenCode)",
+  "version": "0.1.4",
+  "description": "Spec-driven development framework for AI agents (Claude Code, Codex, OpenCode, Antigravity, Cursor)",
   "type": "module",
   "main": "index.js",
   "license": "MIT",

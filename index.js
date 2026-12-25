@@ -61,7 +61,7 @@ async function setup(ctx) {
       const first = event.messages.find(m => m.role === 'user');
       if (first?.content?.some(p => p.type === 'text' && p.text?.startsWith(MARKER))) return;
       if (await isChild(ctx, event.sessionID)) return;
-      bootstrap ??= buildBootstrap('opencode');
+      bootstrap ??= buildBootstrap('bare');
       if (first?.content) first.content.unshift({ type: 'text', text: bootstrap });
       else event.messages.push({ role: 'user', content: [{ type: 'text', text: bootstrap }] });
     } catch (err) {

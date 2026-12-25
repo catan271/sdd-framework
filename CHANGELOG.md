@@ -2,6 +2,15 @@
 
 Each version lists the **Migration** steps a project needs when it updates to that version. The `sdd-init` skill (update mode) follows them in order, from the project's `sddVersion` up to the new version. "None" means only the framework files are replaced (`.sdd/check.mjs` and the `AGENTS.md` block).
 
+## 0.1.4
+
+- Antigravity plugin (App, CLI, IDE): `.antigravity-plugin/plugin.json` and a root `hooks.json` whose SessionStart hook injects the bootstrap. Skills load from `skills/` as for the other hosts.
+- Cursor plugin: `.cursor-plugin/plugin.json` and `hooks/cursor-hooks.json`, whose sessionStart hook adds the bootstrap to the initial system context.
+- Each host whose hook output differs from the common `hookSpecificOutput` shape gets its own `hooks/<host>-session-start.mjs`; the `--codex` flag is gone.
+- README: the multi-repo layout shows `.sdd/check.mjs` and `.sdd/rules/` in the docs repo too.
+
+**Migration:** none. Set `sddVersion` to `0.1.4` and replace `.sdd/check.mjs`. Projects are otherwise unchanged.
+
 ## 0.1.3
 
 Optional doc groups.
