@@ -88,6 +88,7 @@ Start a new session and ask: *"What is your SDD_HOME and SDD framework version?"
 | "Users should also filter by role" | `sdd-change`: impact analysis, then the affected docs are updated top-down, with `rev` bumped and approved per layer |
 | "Does the code match the docs?" | `sdd-verify`: adds tags, compares item by item, fixes code bugs, and proposes doc changes |
 | "We also have batch jobs, add a doc type for them" | `sdd-init` (adapt): edits `.sdd/config.json` and adds a template in `.sdd/rules/templates/` |
+| "Group the docs by module, 1xx for users, 2xx for orders" | `sdd-init` (adapt): adds `.sdd/rules/doc-groups.md` (number range and subfolder per group) and `docs/INDEX.md` |
 
 Bug fixes that bring code back in line with approved docs, refactors and tooling changes skip the workflow.
 
@@ -208,6 +209,7 @@ These steps are also in the `sdd-init` skill. In short:
   - A type has `name`, `parents` (allowed parent prefixes), `requireParent`, and `code` (true if code should carry `@sdd` tags for it).
   - `dir` and `layer` are hints for the agent.
 - **Writing and process rules:** add Markdown files to `.sdd/rules/`. They override the skills.
+  - Optional starter: `templates/rules/doc-groups.md` groups docs by business area, with a number range and subfolder per group, plus a `docs/INDEX.md`. The checker scans subfolders and doesn't enforce groups.
 - **Templates for new or changed doc types:** `.sdd/rules/templates/<PREFIX>.md`.
 
 **Updating** (when the project's `sddVersion` is older than the plugin):

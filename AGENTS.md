@@ -15,6 +15,7 @@ These rules are for agents changing **this repository**. Agents using the framew
 | `templates/project/` | Files `sdd-init` copies into a project or docs repo | |
 | `templates/code-repo/` | The `AGENTS.md` block and rules README for a code repo whose docs live in a docs repo | Its config is a copy of the docs repo's |
 | `templates/doc-types/` | One template per doc type | |
+| `templates/rules/` | Optional project rules `sdd-init` offers (such as `doc-groups.md`) | Copied only when the user opts in |
 | `templates/AGENTS.block.md` | The block placed in a project's `AGENTS.md` | |
 | `examples/user-management/` | A complete small project | Also the test fixture |
 | `examples/multi-repo/` | The same project split into a docs repo and two code repos | Fixture for the multi-repo tests |

@@ -42,6 +42,7 @@ Pick the mode:
    - Code folders to scan for `@sdd` tags. For a docs repo, these are paths into the code repos (`../app_be/src`).
    - Doc types. Start from the defaults and propose removals or additions that fit: no UI means drop SCR and FE; batch jobs means add BAT. A new type needs a prefix, a name, allowed parents, `requireParent`, and `code` (true when code should be tagged with it).
    - Screen prototypes (only when SCR is kept): **on request** (default), or **for every new screen**.
+   - Doc groups (not for a code repo): group docs by business area, with a number range and a subfolder per group (`SCR-1xx` in `screens/user/`)? Propose **no** for a single-module project, and **yes, with these groups** when the code or existing docs show several clear modules or teams. IDs are hard to change later, so ask now.
    - Existing docs:
      - **Progressive** (default): leave them, and write SDD docs only for what gets touched.
      - **Migrate:** convert them now. This is a separate task you plan with the user.
@@ -54,6 +55,7 @@ Pick the mode:
      - Code repo: copy the docs repo's `config.json`, then rewrite `docsDir` and every `code.dirs` entry relative to this repo. For example, in `app_be`: `"docsDir": "../app_docs/docs"`, `"dirs": ["src", "../app_fe/src"]`. Don't copy `templates/project/`; use `templates/code-repo/` for the rules README and `AGENTS.md` block.
    - If the repo uses git, add `.sdd/*.local.json` to `.gitignore`.
    - If prototypes are for every new screen, write `.sdd/rules/prototypes.md` saying so (not for a code repo).
+   - If docs are grouped, copy `SDD_HOME/templates/rules/doc-groups.md` to `.sdd/rules/doc-groups.md` and `SDD_HOME/templates/rules/INDEX.md` to `docs/INDEX.md`, then fill in the groups table in `docs/INDEX.md`.
    - Put the template's `AGENTS.block.md` (`SDD_HOME/templates/AGENTS.block.md`, or `SDD_HOME/templates/code-repo/AGENTS.block.md` for a code repo) into `AGENTS.md`. Create the file if it's missing. If the block already exists, replace it.
    - If `CLAUDE.md` exists and doesn't mention `AGENTS.md`, add the line `@AGENTS.md` to it.
    - Translate the headings of the starter docs into the chosen language (not for a code repo, which has no docs).
@@ -83,6 +85,7 @@ The user wants different conventions, for example a new doc type, another langua
 - **Split a single repo into docs repo + code repos:** move `docs/`, `.sdd/config.json` and `.sdd/rules/` to the docs repo, point its `code.dirs` at the code repo (`../app_be/src`), then set up the code repo with `templates/code-repo/`. Plan it with the user first; it's a migration.
 - **Writing and process rules:** add or edit a file in `.sdd/rules/`. Use one topic per file, in plain Markdown. Every layer skill reads them, and they override the skills.
   - Examples: a mandatory screen section, how to number messages, or "skip basic design for admin pages".
+  - **Doc groups** (number ranges and subfolders per business area): start from `SDD_HOME/templates/rules/doc-groups.md` and `SDD_HOME/templates/rules/INDEX.md` (the groups table, copied to `docs/INDEX.md`). Existing docs keep their IDs. Moving them into group folders is optional, and the checker doesn't care where a doc sits.
 - **New doc type:** add it to the config and add a template for it at `.sdd/rules/templates/<PREFIX>.md`. The layer skills look there first.
 - **Never edit framework files.** If a change would help every project, say so. It can go upstream to the framework repo, see its `AGENTS.md`.
 

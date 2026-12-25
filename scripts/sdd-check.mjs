@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const VERSION = '0.1.2';
+export const VERSION = '0.1.3';
 
 const USAGE = `sdd-check ${VERSION}
 Usage: node sdd-check.mjs <command> [ID] [--root <dir>] [--json]

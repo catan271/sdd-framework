@@ -2,6 +2,16 @@
 
 Each version lists the **Migration** steps a project needs when it updates to that version. The `sdd-init` skill (update mode) follows them in order, from the project's `sddVersion` up to the new version. "None" means only the framework files are replaced (`.sdd/check.mjs` and the `AGENTS.md` block).
 
+## 0.1.3
+
+Optional doc groups.
+
+- `templates/rules/doc-groups.md`: an optional project rule that groups docs by business area. Each group has a number range shared by every doc type (`SCR-1xx`, `API-1xx`) and a subfolder in each type folder (`screens/user/`).
+- `templates/rules/INDEX.md`, copied to `docs/INDEX.md`: the one place for the groups table (name, range, folder). It lists groups, not docs, so it changes only when a group is added.
+- `sdd-init` asks about groups at setup. It proposes no for a single-module project and yes when there are several modules. Adapt mode can add groups later.
+
+**Migration:** none. Set `sddVersion` to `0.1.3` and replace `.sdd/check.mjs` and the `AGENTS.md` block. Groups are opt-in, and existing docs keep their IDs and folders.
+
 ## 0.1.2
 
 Prototypes in basic design.
