@@ -38,4 +38,5 @@ description: Check that code matches the approved SDD docs, add @sdd tags, and r
 ## Rules
 
 - Use your normal tools. SDD needs no subagents here. Split the work only if the scope is large and your environment makes that cheap.
+- A component the FE doc lists but the code keeps inline, or the reverse, is not a mismatch by itself; check behavior and the API mapping. If the doc's component structure forced a bad split, fix the doc through `sdd-change`.
 - Don't weaken a test or change the code's behavior to make a mismatch go away unless the docs call for it.

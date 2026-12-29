@@ -13,12 +13,13 @@ related: [API-NNN]
 - **Route:**
 - **Entry component:**
 
-## Component structure
+## Component structure (optional)
+
+List only components that matter to the design: the route entry, reused or shared components, and components with their own state or logic (a modal with a form, a table with selection, a filter bound to the URL). Map SCR items where they are rendered or in the Events table, not one node per screen block. This is not a file plan: the code repo's conventions decide how to split the code.
 
 ```
 PageComponent
-├── FilterForm      (SCR-NNN#ITM-001..003)
-└── ResultTable     (SCR-NNN#ITM-004)
+└── EditUserModal   (own form state; SCR-NNN#EVT-003)
 ```
 
 ## State

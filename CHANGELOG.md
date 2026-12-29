@@ -2,6 +2,16 @@
 
 Each version lists the **Migration** steps a project needs when it updates to that version. The `sdd-init` skill (update mode) follows them in order, from the project's `sddVersion` up to the new version. "None" means only the framework files are replaced (`.sdd/check.mjs` and the `AGENTS.md` block).
 
+## 0.1.5
+
+FE component structure is no longer a file plan.
+
+- `templates/doc-types/FE.md`: "Component structure" is optional. It lists only components that matter to the design (the route entry, reused or shared components, components with their own state or logic), not one node per screen block, and says the code repo's conventions decide how to split.
+- `sdd-detailed-design` states the same rule and adds a red flag against one component node per SCR block.
+- `sdd-verify`: a component listed in the FE doc but kept inline in the code, or the reverse, is not a mismatch by itself; behavior and the API mapping are what it checks.
+
+**Migration:** none. Set `sddVersion` to `0.1.5` and replace `.sdd/check.mjs`. Existing FE docs stay valid. A project with its own `.sdd/rules/templates/FE.md` may adopt the new Component structure wording.
+
 ## 0.1.4
 
 - Antigravity plugin (App, CLI, IDE): `.antigravity-plugin/plugin.json` and a root `hooks.json` whose SessionStart hook injects the bootstrap. Skills load from `skills/` as for the other hosts.

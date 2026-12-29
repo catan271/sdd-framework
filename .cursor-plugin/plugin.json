@@ -1,7 +1,7 @@
 {
   "name": "sdd-framework",
   "displayName": "SDD Framework",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Spec-driven development for AI agents: layered specs, basic design and detailed design docs with traceable IDs, approval gates and a checker.",
   "author": { "name": "catan271", "url": "https://github.com/catan271" },
   "homepage": "https://github.com/catan271/sdd-framework",
