@@ -2,6 +2,14 @@
 
 Each version lists the **Migration** steps a project needs when it updates to that version. The `sdd-init` skill (update mode) follows them in order, from the project's `sddVersion` up to the new version. "None" means only the framework files are replaced (`.sdd/check.mjs` and the `AGENTS.md` block).
 
+## 0.1.6
+
+Acceptance criteria in separate columns.
+
+- `templates/doc-types/REQ.md`: acceptance criteria use separate `Given | When | Then` columns instead of one combined column. Given may be empty; When and Then are always filled. `sdd-specs` states the same rule.
+
+**Migration:** none. Set `sddVersion` to `0.1.6` and replace `.sdd/check.mjs`. Existing REQ docs with the combined column stay valid; the checker does not read the table. A project with its own `.sdd/rules/templates/REQ.md` may adopt the new columns.
+
 ## 0.1.5
 
 FE component structure is no longer a file plan.

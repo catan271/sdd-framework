@@ -1,6 +1,6 @@
 {
   "name": "sdd-framework",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Spec-driven development framework for AI agents (Claude Code, Codex, OpenCode, Antigravity, Cursor)",
   "type": "module",
   "main": "index.js",

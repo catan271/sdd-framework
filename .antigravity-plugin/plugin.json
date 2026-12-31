@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "sdd-framework",
   "displayName": "SDD Framework",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Spec-driven development for AI agents: layered specs, basic design and detailed design docs with traceable IDs, approval gates and a checker.",
   "suggestedPrompts": ["Set up SDD in this project.", "Let's spec a new feature."],
   "author": { "name": "catan271", "url": "https://github.com/catan271" },

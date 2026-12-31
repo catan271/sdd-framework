@@ -43,9 +43,11 @@ Only specific, testable ones. Delete the section if there are none.
 
 ## Acceptance criteria
 
-| ID | Given / When / Then |
-|---|---|
-| AC-001 | Given … when … then … |
+| ID | Given | When | Then |
+|---|---|---|---|
+| AC-001 | | | |
+
+Leave Given empty when there is no precondition. When and Then are always filled.
 
 ## Open questions
 

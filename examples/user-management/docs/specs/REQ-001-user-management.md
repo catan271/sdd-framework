@@ -32,6 +32,6 @@ Admins need to find users quickly to support them.
 
 ## Acceptance criteria
 
-| ID | Given / When / Then |
-|---|---|
-| AC-001 | Given 3 users named "An", "Anh", "Binh", when an admin searches "an", then "An" and "Anh" are listed. |
+| ID | Given | When | Then |
+|---|---|---|---|
+| AC-001 | 3 users named "An", "Anh", "Binh" | An admin searches "an" | "An" and "Anh" are listed |

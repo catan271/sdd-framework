@@ -1,5 +1,5 @@
 {
-  "sddVersion": "0.1.5",
+  "sddVersion": "0.1.6",
   "language": "en",
   "docsDir": "../app_docs/docs",
   "approvalRule": "error",

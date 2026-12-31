@@ -27,6 +27,7 @@ Each REQ doc covers one feature, meaning a capability a user or system recognize
    - File: `docs/specs/REQ-NNN-short-name.md`. Use the next free number.
    - `status: review`, `rev: 1`, `uses:` the common docs it relies on.
    - Number functional requirements (FR-NNN), business rules (BR-NNN) and acceptance criteria (AC-NNN). Each one should be testable, one statement per line.
+   - Acceptance criteria have separate Given, When and Then columns. Given may be empty when there is no precondition; When and Then are always filled.
    - Add new terms to `docs/glossary.md`.
 4. **Run `node .sdd/check.mjs check`** and fix any errors.
 5. **Present** each doc as its path plus a 2–3 line summary, any open questions, and one request for approval.
